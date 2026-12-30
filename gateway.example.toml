@@ -1,0 +1,20 @@
+# Copy this file to gateway.toml and close it to other users: chmod 600 gateway.toml
+
+# Address of Wattmarea. Without https, only inside your home network.
+server = "https://wattmarea.example"
+# Shown once when the gateway is created in Wattmarea. It can only send readings.
+token = "paste-it-here"
+# Between 10 and 300. The appliance assistant works best with 10.
+interval_seconds = 10
+
+# One block per device, each with its own user and password.
+[[device]]
+kind = "shelly_gen1"        # First-generation Shelly, such as the Shelly EM. HTTP Basic.
+address = "192.168.1.50"    # Reserve it in your router.
+user = "admin"
+password = "the-one-of-the-device"
+
+# Without a password, if the device doesn't ask for it.
+[[device]]
+kind = "shelly_gen1"
+address = "192.168.1.51"

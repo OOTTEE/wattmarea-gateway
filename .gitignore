@@ -1,0 +1,7 @@
+/target
+# The settings carry passwords: only the example is public.
+/*.toml
+!/Cargo.toml
+!/rustfmt.toml
+!/gateway.example.toml
+.idea/

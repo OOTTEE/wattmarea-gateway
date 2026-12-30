@@ -1,0 +1,12 @@
+name: wattmarea-gateway
+services:
+  gateway:
+    image: ghcr.io/oottee/wattmarea-gateway:stable
+    # Whoever owns gateway.toml: nobody else can open it. See `id -u` and `id -g`.
+    user: "${OWNER:-1000:1000}"
+    volumes: ["./gateway.toml:/gateway.toml:ro,Z"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    mem_limit: 64m
