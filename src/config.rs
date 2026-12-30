@@ -191,7 +191,7 @@ password = "hunter2"
     #[test]
     fn the_token_only_travels_unencrypted_at_home() {
         let with = |server: &str| Config::parse(&GOOD.replace("https://wattmarea.example", server));
-        for ok in ["http://192.168.1.10", "http://wattmarea:8090", "http://pi.local", "http://127.0.0.1:8090"]
+        for ok in ["http://192.168.1.20", "http://wattmarea:8090", "http://pi.local", "http://127.0.0.1:8090"]
         {
             assert!(with(ok).is_ok(), "{ok}");
         }
