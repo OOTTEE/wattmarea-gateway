@@ -19,7 +19,7 @@ Later generations of Shelly can't be read yet; `discover` shows them too. Anothe
 
 ## Install
 
-You need Docker or Podman on a machine that is always on, and Wattmarea 0.7.0 or later. The [Wiki](https://github.com/OOTTEE/wattmarea-gateway/wiki) explains how to [install](https://github.com/OOTTEE/wattmarea-gateway/wiki/Install) it, its [settings](https://github.com/OOTTEE/wattmarea-gateway/wiki/Configuration) and what to do when [something fails](https://github.com/OOTTEE/wattmarea-gateway/wiki/Troubleshooting).
+You need Docker with Compose on a machine that is always on, and Wattmarea 0.7.0 or later. The [Wiki](https://github.com/OOTTEE/wattmarea-gateway/wiki) explains how to [install](https://github.com/OOTTEE/wattmarea-gateway/wiki/Install) it, its [settings](https://github.com/OOTTEE/wattmarea-gateway/wiki/Configuration) and what to do when [something fails](https://github.com/OOTTEE/wattmarea-gateway/wiki/Troubleshooting).
 
 ## How it works
 
