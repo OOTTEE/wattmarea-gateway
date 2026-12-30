@@ -19,34 +19,7 @@ Later generations of Shelly can't be read yet; `discover` shows them too. Anothe
 
 ## Install
 
-You need Docker or Podman on a machine that is always on, and Wattmarea 0.6.0 or later.
-
-1. Download [`compose.yaml`](compose.yaml) and [`gateway.example.toml`](gateway.example.toml) into a folder.
-2. Create your settings, closed to other users:
-
-   ```sh
-   cp gateway.example.toml gateway.toml
-   chmod 600 gateway.toml
-   ```
-
-3. Find your devices, with your own network:
-
-   ```sh
-   docker compose run --rm gateway discover 192.168.1.0/24
-   ```
-
-4. Create a gateway in Wattmarea and copy its token. Until there is a screen for it, with the [API](https://github.com/OOTTEE/wattmarea/blob/main/docs/how-it-works.md#readings-from-a-gateway): `POST /api/gateways`.
-5. Write in `gateway.toml` the address of Wattmarea, the token, and each device with its user and password.
-6. Check that every device answers, and start:
-
-   ```sh
-   docker compose run --rm gateway check
-   docker compose up -d
-   ```
-
-The container runs as the user who owns `gateway.toml`. If yours isn't 1000, put `OWNER=$(id -u):$(id -g)` in an `.env` file. With rootless Podman, use `OWNER=0:0`: inside the container, that is you.
-
-In Wattmarea, choose which of the devices it sends are meters. One that was read through the Shelly cloud can change to the gateway and keeps its history.
+You need Docker with Compose on a machine that is always on, and Wattmarea 0.7.0 or later. The [Wiki](https://github.com/OOTTEE/wattmarea-gateway/wiki) explains how to [install](https://github.com/OOTTEE/wattmarea-gateway/wiki/Install) it, its [settings](https://github.com/OOTTEE/wattmarea-gateway/wiki/Configuration) and what to do when [something fails](https://github.com/OOTTEE/wattmarea-gateway/wiki/Troubleshooting).
 
 ## How it works
 
@@ -66,6 +39,8 @@ In Wattmarea, choose which of the devices it sends are meters. One that was read
 ## Development
 
 `./check.sh` checks format, warnings and tests. The tests use no real device or server.
+
+Instructions to install, configure and solve problems go in the Wiki, not here. If a change affects them, or the text of an error, update the Wiki when the version comes out.
 
 ### Adding a technology
 
